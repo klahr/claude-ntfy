@@ -24,3 +24,13 @@ Then merge the settings with your Claude configuration:
 ```bash
 jq -s '.[0] as $a | .[1] as $b | ($a * $b) * {hooks: {Stop: ((($a.hooks.Stop // []) + ($b.hooks.Stop // [])) | unique), PreToolUse: ((($a.hooks.PreToolUse // []) + ($b.hooks.PreToolUse // [])) | unique), PermissionRequest: ((($a.hooks.PermissionRequest // []) + ($b.hooks.PermissionRequest // [])) | unique)}}' ~/.claude/settings.json settings.json > ~/.claude/settings.json.tmp && mv ~/.claude/settings.json.tmp ~/.claude/settings.json
 ```
+
+## Troubleshooting
+
+If you get an error, it is likely because the environment variable is not set correctly. An alternative is to set it directly inside the settings.json file.
+
+```
+"env": {
+  "CLAUDE_NTFY_TOPIC": "your-topic-here"
+}
+```
