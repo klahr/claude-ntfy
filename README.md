@@ -27,7 +27,7 @@ jq -s '.[0] as $a | .[1] as $b | ($a * $b) * {hooks: {Stop: ((($a.hooks.Stop // 
 
 ## Troubleshooting
 
-If you get an error, it is likely because the environment variable is not set correctly. An alternative is to set it directly inside the `settings.json` file.
+If you get an error, it is likely because the environment variable is not set correctly. An alternative is to set it directly inside the `~/.claude/settings.json` file.
 
 ```json
 "env": {
