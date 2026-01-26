@@ -22,5 +22,5 @@ export CLAUDE_NTFY_TOPIC=your-topic-here
 Then merge the settings with your Claude configuration:
 
 ```bash
-jq -s '.[0] * .[1]' ~/.claude/settings.json settings.json > ~/.claude/settings.json.tmp && mv ~/.claude/settings.json.tmp ~/.claude/settings.json
+jq -s '.[0] as $a | .[1] as $b | ($a * $b) * {hooks: {Stop: ((($a.hooks.Stop // []) + ($b.hooks.Stop // [])) | unique), PreToolUse: ((($a.hooks.PreToolUse // []) + ($b.hooks.PreToolUse // [])) | unique), PermissionRequest: ((($a.hooks.PermissionRequest // []) + ($b.hooks.PermissionRequest // [])) | unique)}}' ~/.claude/settings.json settings.json > ~/.claude/settings.json.tmp && mv ~/.claude/settings.json.tmp ~/.claude/settings.json
 ```
