@@ -16,7 +16,36 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -sf -H 'Title: Claude Code' -H 'Priority: high' -d 'Claude is waiting for input...' ntfy.sh/$CLAUDE_NTFY_TOPIC"
+            "command": "curl -sf -H 'Title: Claude Code' -H 'Priority: high' -d 'Claude is waiting for input.' ntfy.sh/$CLAUDE_NTFY_TOPIC"
+          }
+        ]
+      },
+      {
+        "matcher": "EnterPlanMode",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -sf -H 'Title: Claude Code' -H 'Priority: high' -d 'Claude is waiting for input.' ntfy.sh/$CLAUDE_NTFY_TOPIC"
+          }
+        ]
+      },
+      {
+        "matcher": "ExitPlanMode",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -sf -H 'Title: Claude Code' -H 'Priority: high' -d 'Claude is waiting for input.' ntfy.sh/$CLAUDE_NTFY_TOPIC"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -sf -H 'Title: Claude Code' -H 'Priority: high' -d 'Claude needs your permission.' ntfy.sh/$CLAUDE_NTFY_TOPIC"
           }
         ]
       }
