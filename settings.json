@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -sf -H 'Title: Claude Code' -d 'Claude has finished processing.' ntfy.sh/$CLAUDE_NTFY_TOPIC"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -sf -H 'Title: Claude Code' -H 'Priority: high' -d 'Claude is waiting for input...' ntfy.sh/$CLAUDE_NTFY_TOPIC"
+          }
+        ]
+      }
+    ]
+  }
+}
